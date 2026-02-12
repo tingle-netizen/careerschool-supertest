@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>舒伯生涯 · 学习力诊断VIP</title>
+  <!-- html2canvas 库：用于长图生成 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    /* 全局红色活泼基调 · 移动优先 */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: #fff0ed;  /* 浅红氛围 */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 16px 12px 40px;
+      min-height: 100vh;
+    }
+
+    .h5-container {
+      max-width: 480px;
+      width: 100%;
+      background-color: white;
+      border-radius: 36px 36px 28px 28px;
+      box-shadow: 0 12px 28px rgba(230, 50, 50, 0.12);
+      padding: 24px 20px 30px;
+      border: 1px solid #ffc9c9;
+      position: relative;
+    }
+
+    /* 标题区 —— 热情红 */
+    .vip-header {
+      background: linear-gradient(145deg, #E31B23, #C8102E);
+      margin: -24px -20px 20px -20px;  /* 延展至容器边缘 */
+      padding: 28px 20px 20px;
+      border-radius: 36px 36px 28px 28px;
+      color: white;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      box-shadow: 0 6px 0 #8B1A1A;
+    }
+
+    .vip-header h1 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      line-height: 1.2;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .vip-header h1 span {
+      background: #FFD966;
+      color: #9E2A2B;
+      font-size: 14px;
+      padding: 4px 12px;
+      border-radius: 40px;
+      font-weight: 600;
+      margin-left: 8px;
+      text-shadow: none;
+    }
+
+    .sub-en {
+      font-size: 14px;
+      opacity: 0.9;
+      font-weight: 400;
+      margin-top: 6px;
+      letter-spacing: 2px;
+      word-spacing: 6px;
+    }
+
+    /* 问卷卡片 */
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #A71E2E;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: baseline;
+      border-left: 10px solid #E63946;
+      padding-left: 14px;
+    }
+
+    .question-item {
+      background: #fffafa;
+      border-radius: 24px;
+      padding: 18px 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 10px rgba(230, 70, 70, 0.08);
+      border: 1px solid #ffe3e3;
+    }
+
+    .question-text {
+      font-weight: 700;
+      font-size: 16px;
+      color: #541212;
+      margin-bottom: 14px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .badge {
+      background-color: #E63946;
+      color: white;
+      border-radius: 50px;
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    /* 选项组 · 场景化活泼 */
+    .options-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .option-label {
+      flex: 0 0 calc(50% - 5px);  /* 两列布局 */
+      background: white;
+      border: 1.5px solid #ffe0e0;
+      border-radius: 50px;
+      padding: 10px 10px 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      color: #392222;
+      transition: all 0.1s ease;
+      box-shadow: 0 2px 0 #fccaca;
+    }
+
+    .option-label:hover {
+      background: #fff3f3;
+    }
+
+    input[type="radio"] {
+      accent-color: #E31B23;
+      width: 20px;
+      height: 20px;
+      margin: 0;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* 选中加强效果（只靠accent-color也很明显，额外加粗边框） */
+    input[type="radio"]:checked + span {
+      font-weight: 600;
+      color: #B22222;
+    }
+
+    .option-label:has(input[type="radio"]:checked) {
+      border: 2px solid #E31B23;
+      background: #fff2f0;
+      box-shadow: 0 4px 0 #b34b4b;
+    }
+
+    /* 提交按钮 */
+    .submit-btn {
+      background: #E31B23;
+      border: none;
+      border-radius: 60px;
+      padding: 18px 20px;
+      font-size: 20px;
+      font-weight: 800;
+      color: white;
+      width: 100%;
+      margin: 16px 0 8px;
+      box-shadow: 0 8px 0 #920e0e;
+      transition: 0.08s linear;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+    }
+
+    .submit-btn:active {
+      transform: translateY(6px);
+      box-shadow: 0 2px 0 #920e0e;
+    }
+
+    /* 报告区域 —— 高大上专业中英文，红色点缀 */
+    .report-container {
+      background: white;
+      border-radius: 32px;
+      padding: 28px 20px;
+      margin-top: 36px;
+      border: 2px solid #ff9e9e;
+      box-shadow: inset 0 0 0 1px white, 0 12px 22px rgba(200, 30, 30, 0.2);
+      display: none; /* 初始隐藏，答卷后显示 */
+    }
+
+    .report-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #A1222D;
+      text-align: center;
+      letter-spacing: 2px;
+    }
+
+    .report-sub {
+      text-align: center;
+      font-size: 14px;
+      color: #b15353;
+      border-bottom: 2px dashed #fbb;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      font-style: italic;
+    }
+
+    .report-en {
+      font-family: 'Times New Roman', serif;
+      font-weight: 600;
+      color: #882426;
+      letter-spacing: 0.5px;
+    }
+
+    .conclusion-box {
+      background: #fff6f6;
+      padding: 18px 14px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+
+    .main-index {
+      font-size: 40px;
+      font-weight: 900;
+      color: #C41E3A;
+      display: inline-block;
+      margin-right: 6px;
+    }
+
+    .dimension-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin: 20px 0 16px;
+    }
+
+    .dim-item {
+      background: white;
+      border-radius: 18px;
+      padding: 12px 16px;
+      box-shadow: 0 2px 8px rgba(227, 27, 35, 0.1);
+      border-left: 12px solid #E63946;
+    }
+
+    .dim-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .dim-name {
+      font-weight: 800;
+      font-size: 18px;
+      color: #6B1E1E;
+    }
+
+    .dim-en {
+      font-size: 14px;
+      color: #B83B3B;
+      font-weight: 500;
+      text-transform: uppercase;
+    }
+
+    .dim-score {
+      font-weight: 700;
+      color: #C41E3A;
+    }
+
+    .progress-bg {
+      background: #ffe0e0;
+      height: 12px;
+      border-radius: 20px;
+      margin: 8px 0 6px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      background: linear-gradient(90deg, #EC3B4A, #C8102E);
+      height: 12px;
+      width: 0%;
+      border-radius: 20px;
+      transition: width 0.3s;
+    }
+
+    .dim-comment {
+      font-size: 15px;
+      color: #3a2a2a;
+      font-weight: 500;
+      margin-top: 8px;
+      border-top: 1px dotted #ffadad;
+      padding-top: 8px;
+    }
+
+    .insight-text {
+      background: #ffecec;
+      padding: 16px;
+      border-radius: 20px;
+      margin: 12px 0;
+      color: #5e2e2e;
+      font-size: 15px;
+      line-height: 1.5;
+      border-left: 8px solid #E31B23;
+    }
+
+    .save-btn {
+      background: #C8102E;
+      border: none;
+      border-radius: 50px;
+      padding: 16px;
+      font-size: 20px;
+      font-weight: bold;
+      color: white;
+      width: 100%;
+      margin: 18px 0 10px;
+      box-shadow: 0 6px 0 #710e1a;
+      transition: 0.06s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .save-btn:active {
+      transform: translateY(6px);
+      box-shadow: 0 2px 0 #710e1a;
+    }
+
+    .contact-info {
+      text-align: center;
+      background: #ffdfdf;
+      padding: 16px 10px;
+      border-radius: 50px;
+      color: #8B1A1A;
+      font-size: 15px;
+      font-weight: 600;
+      margin-top: 6px;
+      border: 1px solid white;
+    }
+
+    .contact-info span {
+      background: white;
+      padding: 6px 12px;
+      border-radius: 40px;
+      margin: 4px 4px;
+      display: inline-block;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+      font-family: monospace;
+      font-weight: 700;
+      color: #B22222;
+    }
+
+    .footnote {
+      color: gray;
+      font-size: 12px;
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    /* 其他 */
+    .asterisk {
+      color: #E31B23;
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+<div class="h5-container">
+  <!-- VIP 专属头部，红色活泼 -->
+  <div class="vip-header">
+    <h1>
+      🧠 舒伯生涯学院VIP
+      <span>专属</span>
+    </h1>
+    <div style="font-size: 32px; font-weight: 800; margin-top: 6px;">学习力·现状诊断</div>
+    <div class="sub-en">SCHUBERT CAREER · LEARNING POWER 360</div>
+  </div>
+
+  <!-- ========= 问卷部分：10道场景化单选题 ========= -->
+  <div id="quizSection">
+    <div class="section-title">
+      <span class="badge">📋</span> 10个学习场景 · 真实选择
+    </div>
+
+    <!-- 使用JS动态生成题目也可，为清晰直接硬编码10题，确保name q1~q10，选项值分别为3,2,1,0（正向递减） -->
+    <!-- 维度：1基能禀赋、2心源动力、3自主策略、4薄弱攻坚。分布：题1,2→基能；3,4→心源；5,6,7→自主；8,9,10→攻坚 -->
+    <div id="questionsWrapper">
+      <!-- 1. 基能禀赋 -->
+      <div class="question-item">
+        <div class="question-text"><span class="badge">1</span> 遇到完全陌生的概念，你通常？</div>
+        <div class="options-group">
+          <label class="option-label"><input type="radio" name="q1" value="3"> A. 立刻查资料，弄懂为止 🔥</label>
+          <label class="option-label"><input type="radio" name="q1" value="2"> B. 记下，等有空再研究 📌</label>
+          <label class="option-label"><input type="radio" name="q1" value="1"> C. 等老师讲解 👨‍🏫</label>
+          <label class="option-label"><input type="radio" name="q1" value="0"> D. 大概知道就行，不深究 🌫️</label>
+        </div>
+      </div>
+      <!-- 2. 基能禀赋 -->
+      <div class="question-item">
+        <div class="question-text"><span class="badge">2</span> 背书时，你觉得哪种方式最顺手？</div>
+        <div class="options-group">
+          <label class="option-label"><input type="radio" name="q2" value="3"> A. 理解逻辑，画思维图 🧠</label>
+          <label class="option-label"><input type="radio" name="q2" value="2"> B. 反复朗读记忆 🗣️</label>
+          <label class="option-label"><input type="radio" name="q2" value="1"> C. 边写边背 ✍️</label>
+          <label class="option-label"><input type="radio" name="q2" value="0"> D. 死记硬背，过两天就忘 💤</label>
+        </div>
+      </div>
+      <!-- 3. 心源动力 -->
+      <div class="question-item">
+        <div class="question-text"><span class="badge">3</span> 考试失利后，你第一反应是？</div>
+        <div class="options-group">
+          <label class="option-label"><input type="radio" name="q3" value="3"> A. 分析错因，制定逆袭计划 🚀</label>
+          <label class="option-label"><input type="radio" name="q3" value="2"> B. 有点沮丧，但很快振作 💪</label>
+          <label class="option-label"><input type="radio" name="q3" value="1"> C. 害怕下次又考差 😟</label>
+          <label class="option-label"><input type="radio" name="q3" value="0"> D. 不想学了，摆烂几天 🥀</label>
+        </div>
+      </div>
+      <!-- 4. 心源动力 -->
+      <div class="question-item">
+        <div class="question-text"><span class="badge">4</span> 对于弱势科目，你的内心态度？</div>
+        <div class="options-group">
+          <label class="option-label"><input type="radio" name="q4" value="3"> A. 越弱越要征服，超有干劲 ⚡</label>
+          <label class="option-label"><input type="radio" name="q4" value="2"> B. 会补，但动力一般 🌊</label>
+          <label class="option-label"><input type="radio" name="q4" value="1"> C. 随缘，不挂科就好 🍂</label>
+          <label class="option-label"><input type="radio" name="q4" value="0"> D. 逃避，不想面对 🙈</label>
+        </div>
+      </div>
+      <!-- 5. 自主策略运用 -->
+      <div class="question-item">
+        <div class="question-text"><span class="badge">5</span> 平时如何安排晚自习时间？</div>
+        <div class="options-group">
+          <label class="option-label"><input type="radio" name="q5" value="3"> A. 列清单，按优先级执行 ✅</label>
+          <label class="option-label"><input type="radio" name="q5" value="2"> B. 想学啥就学啥 📖</label>
+          <label class="option-label"><input type="radio" name="q5" value="1"> C. 被作业推着走 📚</label>
+          <label class="option-label"><input type="radio" name="q5" value="0"> D. 拖延到很晚才开始 🌙</label>
+        </div>
+      </div>
+      <!-- 6. 自主策略 -->
+      <div class="question-item">
+        <div class="question-text"><span class="badge">6</span> 遇到超难的综合题，你通常？</div>
+        <div class="options-group">
+          <label class="option-label"><input type="radio" name="q6" value="3"> A. 拆解成小问，逐个击破 🧩</label>
+          <label class="option-label"><input type="radio" name="q6" value="2"> B. 看参考答案找思路 📘</label>
+          <label class="option-label"><input type="radio" name="q6" value="1"> C. 空着等讲评 🕊️</label>
+          <label class="option-label"><input type="radio" name="q6" value="0"> D. 直接抄同学 👀</label>
+        </div>
+      </div>
+      <!-- 7. 自主策略 -->
+      <div class="question-item">
+        <div class="question-text"><span class="badge">7</span> 你会整理错题本并定期回顾吗？</div>
+        <div class="options-group">
+          <label class="option-label"><input type="radio" name="q7" value="3"> A. 会，且标注原因➕变式 🎯</label>
+          <label class="option-label"><input type="radio" name="q7" value="2"> B. 整理，但很少回看 📒</label>
+          <label class="option-label"><input type="radio" name="q7" value="1"> C. 只在试卷上订正 📝</label>
+          <label class="option-label"><input type="radio" name="q7" value="0"> D. 从不整理错题 ❌</label>
+        </div>
+      </div>
+      <!-- 8. 薄弱环节攻坚 -->
+      <div class="question-item">
+        <div class="question-text"><span class="badge">8</span> 对于反复出错的同一类题，你？</div>
+        <div class="options-group">
+          <label class="option-label"><input type="radio" name="q8" value="3"> A. 专题强化，直到满分 🔁</label>
+          <label class="option-label"><input type="radio" name="q8" value="2"> B. 做几道同类题巩固 ⚙️</label>
+          <label class="option-label"><input type="radio" name="q8" value="1"> C. 记住答案，祈祷考原题 🕯️</label>
+          <label class="option-label"><input type="radio" name="q8" value="0"> D. 跳过，反正不考很多 🚧</label>
+        </div>
+      </div>
+      <!-- 9. 薄弱攻坚 -->
+      <div class="question-item">
+        <div class="question-text"><span class="badge">9</span> 你是否有针对「弱科」的特殊计划？</div>
+        <div class="options-group">
+          <label class="option-label"><input type="radio" name="q9" value="3"> A. 有，每天固定时间攻克 📉</label>
+          <label class="option-label"><input type="radio" name="q9" value="2"> B. 想起来就补一下 🔄</label>
+          <label class="option-label"><input type="radio" name="q9" value="1"> C. 考前突击 🌩️</label>
+          <label class="option-label"><input type="radio" name="q9" value="0"> D. 完全没计划 🌪️</label>
+        </div>
+      </div>
+      <!-- 10. 薄弱攻坚 -->
+      <div class="question-item">
+        <div class="question-text"><span class="badge">10</span> 当老师讲评你没懂的知识点，你会？</div>
+        <div class="options-group">
+          <label class="option-label"><input type="radio" name="q10" value="3"> A. 下课立刻追问，直到通透 💬</label>
+          <label class="option-label"><input type="radio" name="q10" value="2"> B. 问同学或自己看教辅 👥</label>
+          <label class="option-label"><input type="radio" name="q10" value="1"> C. 不太敢问，放着 🤐</label>
+          <label class="option-label"><input type="radio" name="q10" value="0"> D. 假装懂了 📢</label>
+        </div>
+      </div>
+    </div>
+
+    <button class="submit-btn" id="generateReportBtn">🔍 生成VIP专属报告</button>
+    <div style="font-size: 13px; color: gray; text-align: center; margin: 10px 0 20px;">10题全选 · 解锁你的学习力密码</div>
+  </div>
+
+  <!-- ========= 报告区（初始隐藏）VIP ASSESSMENT REPORT ========= -->
+  <div id="reportContainer" class="report-container">
+    <!-- 内容将在提交时动态填充，保留结构但是用js注入更灵活 -->
+    <div id="reportContent"></div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ----- 维度定义 -----
+    const DIMENSIONS = [
+      { name: '基能禀赋', en: 'Cognitive Capacity', key: 'base', maxScore: 6 },    // 题1,2  每题最高3分
+      { name: '心源动力', en: 'Inner Drive', key: 'motivation', maxScore: 6 },    // 题3,4
+      { name: '自主策略', en: 'Self-Regulation', key: 'strategy', maxScore: 9 }, // 题5,6,7
+      { name: '薄弱攻坚', en: 'Weakness Breakthrough', key: 'weakness', maxScore: 9 } // 题8,9,10
+    ];
+
+    // 每道题对应的维度索引 (0~3)
+    const questionDimMap = [0, 0, 1, 1, 2, 2, 2, 3, 3, 3]; // q1索引0，q2索引0 ... q10索引3
+
+    const totalQuestions = 10;
+    const dimScores = [0, 0, 0, 0]; // 累加原始分
+
+    const reportContainer = document.getElementById('reportContainer');
+    const reportContent = document.getElementById('reportContent');
+    const generateBtn = document.getElementById('generateReportBtn');
+
+    // ------ 计算报告 -----
+    function calculateScores() {
+      // 重置维度分数
+      for (let i = 0; i < dimScores.length; i++) dimScores[i] = 0;
+      let allSelected = true;
+
+      // 遍历10题
+      for (let i = 1; i <= totalQuestions; i++) {
+        const radios = document.getElementsByName(`q${i}`);
+        let selectedVal = null;
+        for (let radio of radios) {
+          if (radio.checked) {
+            selectedVal = parseInt(radio.value, 10);
+            break;
+          }
+        }
+        if (selectedVal === null) {
+          allSelected = false;
+          continue;
+        }
+        // 累加至对应维度
+        const dimIdx = questionDimMap[i - 1];
+        dimScores[dimIdx] += selectedVal;
+      }
+      return allSelected;
+    }
+
+    // ------ 生成报告HTML（专业中英混合，详细解读，需要老师二次解读）-----
+    function buildReportHTML() {
+      // 计算各维度百分比
+      let dimPercent = dimScores.map((score, idx) => {
+        let max = DIMENSIONS[idx].maxScore;
+        return Math.min(100, Math.round((score / max) * 100));
+      });
+
+      // 综合学习力指数 (四个维度百分比均值，带权重，自主+攻坚稍高)
+      let composite = Math.round((dimPercent[0] * 0.23 + dimPercent[1] * 0.24 + dimPercent[2] * 0.27 + dimPercent[3] * 0.26));
+      
+      // 总结论短语 —— 看起来高级，但需要老师解读
+      let summary = '';
+      if (composite >= 80) summary = '卓越潜能·精英学习者模型';
+      else if (composite >= 65) summary = '成长型·策略赋能空间广阔';
+      else if (composite >= 45) summary = '波动蓄力·关键突破待启';
+      else summary = '待机唤醒·底层学习基因重组中';
+
+      // 细分评语（每个维度）
+      const dimComments = [
+        getCommentByPercent(dimPercent[0], 'base'),
+        getCommentByPercent(dimPercent[1], 'motive'),
+        getCommentByPercent(dimPercent[2], 'strategy'),
+        getCommentByPercent(dimPercent[3], 'weakness')
+      ];
+
+      // 构造内部HTML
+      let html = `
+        <div class="report-title">📊 舒伯·学习力解码报告</div>
+        <div class="report-sub"><span class="report-en">Schubert Learning Power Decoder</span> · VIP 1.0</div>
+        
+        <div class="conclusion-box">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <span style="font-size:18px; font-weight:700;">综合学习力指数</span>
+            <span><span class="main-index">${composite}</span><span style="font-size:20px; color:#9E2A2B;">/100</span></span>
+          </div>
+          <div style="font-size:22px; font-weight:800; color:#A13333; margin-top:8px;">“${summary}”</div>
+          <div style="background:#ffe0e0; margin-top:14px; padding:12px; border-radius:16px;">
+            <span style="font-weight:700; color:#880000;">🔎 深层解读建议：</span> 指标反映表层行为，内在基能因子、动力源结构、策略固化模式需结合舒伯1v1生涯教练深度剖析。请联系文末老师获取完整解读。
+          </div>
+        </div>
+
+        <!-- 细分维度 4个 -->
+        <div class="dimension-grid">
+      `;
+
+      // 循环维度
+      for (let i = 0; i < DIMENSIONS.length; i++) {
+        let d = DIMENSIONS[i];
+        let percent = dimPercent[i];
+        let rawScore = dimScores[i];
+        let maxScore = d.maxScore;
+        let comment = dimComments[i];
+        html += `
+          <div class="dim-item">
+            <div class="dim-header">
+              <span class="dim-name">${d.name}</span>
+              <span class="dim-en">${d.en}</span>
+            </div>
+            <div style="display:flex; justify-content:space-between;">
+              <span style="font-weight:600;">得分率</span>
+              <span class="dim-score">${rawScore}/${maxScore} (${percent}%)</span>
+            </div>
+            <div class="progress-bg">
+              <div class="progress-fill" style="width: ${percent}%;"></div>
+            </div>
+            <div class="dim-comment">
+              📌 ${comment}
+            </div>
+          </div>
+        `;
+      }
+
+      // 加上综合洞察(需要老师解读)
+      html += `</div>
+      <div class="insight-text">
+        <span style="font-size:20px; font-weight:800;">🧬 多元基能 · 心源指纹</span><br>
+        • 基能禀赋：${dimPercent[0]}% —— 信息加工风格、认知耐力待解码<br>
+        • 心源动力：${dimPercent[1]}% —— 成就动机/焦虑干扰比例需探测<br>
+        • 自主策略：${dimPercent[2]}% —— 元认知监控水平、策略库丰富度<br>
+        • 攻坚韧性：${dimPercent[3]}% —— 错题转化率、抗挫折回路<br>
+        <span style="display:block; margin-top:12px; background:#FFFFFF80; padding:6px; border-radius:12px; font-style:italic;">*以上指数为显性行为倾向，隐性学习潜能需通过舒伯生涯学院《全维学习力基因解码》评估。旺旺老师/李老师提供1v1专业解读。</span>
+      </div>`;
+
+      // 保存长图按钮 + 联系方式（按钮下面标注联系方式）
+      html += `
+        <button id="saveLongImageBtn" class="save-btn">📸 保存长图 · 分享报告</button>
+        <div class="contact-info">
+          📞 解读联系（专业学习力分析师）<br>
+          <span>13632-211-985（旺旺老师）</span><br>
+          <span>13560-211-985（李老师）</span><br>
+          <span style="background:transparent; box-shadow:none; font-size:13px;">添加微信 · 备注“舒伯VIP诊断”</span>
+        </div>
+        <div class="footnote">本报告解释权归舒伯生涯学院，需结合面询</div>
+      `;
+
+      return html;
+    }
+
+    // 根据百分比获得维度评语 (模棱两可，需要专业解读)
+    function getCommentByPercent(percent, type) {
+      if (percent >= 75) return '优势区，但可能存在过度补偿，需甄别真性/假性胜任';
+      if (percent >= 50) return '中位带，策略与潜能未被完全激活，存在卡点';
+      if (percent >= 30) return '待爆区，基础条件尚可，方法/心智模式制约';
+      return '低洼警示，非智力因素干扰大，需立即干预';
+    }
+
+    // ------ 保存长图功能 ------
+    function attachSaveEvent() {
+      const saveBtn = document.getElementById('saveLongImageBtn');
+      if (saveBtn) {
+        saveBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          // 截图整个reportContainer
+          html2canvas(reportContainer, {
+            scale: 1.5,
+            backgroundColor: '#ffffff',
+            allowTaint: false,
+            useCORS: true,
+            logging: false
+          }).then((canvas) => {
+            const link = document.createElement('a');
+            link.download = '舒伯生涯学院_学习力诊断报告.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+          }).catch((error) => {
+            alert('长图生成失败，可尝试截图保存。\n' + error);
+          });
+        });
+      }
+    }
+
+    // ------ 提交逻辑 ------
+    generateBtn.addEventListener('click', function() {
+      const allDone = calculateScores();
+      if (!allDone) {
+        alert('🔥 还差几题没选哦！完成10个场景才能解锁专属报告~');
+        return;
+      }
+
+      // 生成报告HTML并填充
+      const reportHTML = buildReportHTML();
+      reportContent.innerHTML = reportHTML;
+      reportContainer.style.display = 'block';
+
+      // 滚动到报告区
+      reportContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      // 给保存按钮绑定事件（刚插入，需重新绑定）
+      attachSaveEvent();
+    });
+
+    // 如果报告区已经存在旧内容但未绑定，初次绑定（当页面内已经有保存按钮? 目前初始reportContainer无内容，保存按钮会在生成后绑定）
+    // 另外，为防止未来重复绑定，使用事件委托也可，这里直接使用动态绑定
+  })();
+</script>
+
+<!-- 少量补充：联系方式的固定样式适配 -->
+</body>
+</html>
